@@ -557,6 +557,18 @@ select{cursor:pointer;}
         <label>Matière</label>
         <select id="form-subject"><option value="">Choisis d'abord un niveau</option></select>
       </div>
+
+      <div class="form-group" id="form-paper-group" style="display:none;">
+        <label>Paper</label>
+        <select id="form-paper">
+          <option value="">Sélectionne un paper</option>
+          <option value="Paper 1">Paper 1</option>
+          <option value="Paper 2">Paper 2</option>
+          <option value="Paper 3">Paper 3</option>
+        </select>
+        <p style="font-size:.78rem;color:var(--slate-lt);margin-top:.35rem;">Requis pour O-Level et A-Level.</p>
+      </div>
+
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
         <div class="form-group">
           <label>Année de session</label>
@@ -610,6 +622,7 @@ select{cursor:pointer;}
       <div style="background:var(--bg);padding:1.4rem;border-radius:var(--r-md);margin-bottom:1.6rem;font-size:.92rem;">
         <p style="margin-bottom:.5rem;"><strong>Niveau :</strong> <span id="prev-level"></span></p>
         <p style="margin-bottom:.5rem;"><strong>Matière :</strong> <span id="prev-subject"></span></p>
+        <p style="margin-bottom:.5rem;" id="prev-paper-row"><strong>Paper :</strong> <span id="prev-paper"></span></p>
         <p style="margin-bottom:.5rem;"><strong>Année :</strong> <span id="prev-year"></span></p>
         <p style="margin-bottom:.5rem;"><strong>Board :</strong> <span id="prev-board"></span></p>
         <p><strong>Format :</strong> <span id="prev-format"></span></p>
@@ -941,7 +954,7 @@ async function searchExams(){
 
     resultsEl.innerHTML = '<div class="exams-grid">' + data.map(exam=>`
       <div class="exam-card">
-        <h3>${_esc(exam.subject)}</h3>
+        <h3>${_esc(exam.subject)}${exam.paper ? ` — ${_esc(exam.paper)}` : ''}</h3>
         <div class="meta">
           <span class="level-tag ${LEVEL_TAG_CLASS[exam.level]||''}">${LEVEL_LABELS[exam.level]||exam.level}</span>
           <span class="format-badge">${FORMAT_LABELS[exam.format]||exam.format}</span>
@@ -975,18 +988,47 @@ let currentStep = 1;
 let fileData = null;
 let formData = {};
 
+const GCE_LEVELS = ['o-level', 'a-level'];
+
 function onContributeLevelChange(){
   const level = document.getElementById('form-level').value;
   fillSubjectSelect(document.getElementById('form-subject'), level, false);
+
+  const paperGroup = document.getElementById('form-paper-group');
+  const paperSelect = document.getElementById('form-paper');
+  if(GCE_LEVELS.includes(level)){
+    paperGroup.style.display = 'block';
+  } else {
+    paperGroup.style.display = 'none';
+    paperSelect.value = '';
+  }
 }
 fillYearSelect(document.getElementById('form-year'));
 
 function goToStep(step){
+  // Validation avant de quitter l'étape 1 : Paper obligatoire pour O-Level/A-Level
+  if(currentStep===1 && step===2){
+    const level = document.getElementById('form-level').value;
+    if(!level){ showContributeAlert('Choisis un système.'); return; }
+    if(!document.getElementById('form-subject').value){ showContributeAlert('Choisis une matière.'); return; }
+    if(GCE_LEVELS.includes(level) && !document.getElementById('form-paper').value){
+      showContributeAlert('Choisis le Paper (obligatoire pour O-Level et A-Level).');
+      return;
+    }
+  }
   for(let i=1;i<=4;i++){ const el=document.getElementById(`step-${i}`); if(el) el.style.display='none'; }
   document.getElementById(`step-${step}`).style.display='block';
   currentStep = step;
   document.getElementById('progressBar').style.width = (step*25)+'%';
   if(step===3) updatePreview();
+  window.scrollTo(0,0);
+}
+
+function showContributeAlert(msg){
+  const el = document.getElementById('contribute-alert');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.remove('alert-hidden');
   window.scrollTo(0,0);
 }
 
@@ -1012,14 +1054,17 @@ function resetForm(){
   goToStep(1);
   document.querySelectorAll('#page-contribute input, #page-contribute select').forEach(el=>{ if(el.type!=='radio') el.value=''; });
   document.getElementById('form-subject').innerHTML = '<option value="">Choisis d\'abord un niveau</option>';
+  document.getElementById('form-paper-group').style.display = 'none';
   document.getElementById('file-name').textContent='';
   document.getElementById('accept-terms').checked=false;
   document.getElementById('submit-btn').disabled=true;
+  document.getElementById('contribute-alert')?.classList.add('alert-hidden');
 }
 
 function updatePreview(){
   formData.level = document.getElementById('form-level').value;
   formData.subject = document.getElementById('form-subject').value;
+  formData.paper = document.getElementById('form-paper').value || null;
   formData.year = document.getElementById('form-year').value;
   formData.board = document.getElementById('form-board').value;
   formData.format = document.querySelector('input[name="format"]:checked')?.value || '';
@@ -1029,6 +1074,14 @@ function updatePreview(){
   document.getElementById('prev-year').textContent = formData.year;
   document.getElementById('prev-board').textContent = formData.board;
   document.getElementById('prev-format').textContent = FORMAT_LABELS[formData.format]||formData.format;
+
+  const paperRow = document.getElementById('prev-paper-row');
+  if(formData.paper){
+    paperRow.style.display = '';
+    document.getElementById('prev-paper').textContent = formData.paper;
+  } else {
+    paperRow.style.display = 'none';
+  }
 
   const preview = document.getElementById('final-preview');
   preview.innerHTML='';
@@ -1050,9 +1103,40 @@ async function submitContribution(){
   if(!currentUser){ openAuthModal(); return; }
 
   const btn = document.getElementById('submit-btn');
-  btn.disabled=true; btn.innerHTML='<span class="loading"></span> Envoi...';
+  btn.disabled=true; btn.innerHTML='<span class="loading"></span> Vérification...';
 
   try{
+    // ── Vérification de doublon ──
+    // Une épreuve est considérée comme identique si niveau + matière + paper
+    // (le cas échéant) + année + board correspondent EXACTEMENT. C'est pour
+    // ça que "Chemistry P2" et "Chemistry P1" ne sont jamais des doublons :
+    // le champ paper les distingue clairement, contrairement à un texte libre.
+    let dupQuery = sb.from('exams').select('id', {count:'exact', head:true})
+      .eq('level', formData.level)
+      .eq('subject', formData.subject)
+      .eq('year', parseInt(formData.year))
+      .eq('board', formData.board)
+      .in('status', ['pending','approved']);
+
+    if(formData.paper){
+      dupQuery = dupQuery.eq('paper', formData.paper);
+    } else {
+      dupQuery = dupQuery.is('paper', null);
+    }
+
+    const {count: dupCount, error: dupErr} = await dupQuery;
+    if(dupErr) throw dupErr;
+
+    if(dupCount && dupCount > 0){
+      showContributeAlert('⚠️ Cette épreuve existe déjà dans la base (même niveau, matière' +
+        (formData.paper ? ', paper' : '') + ', année et board). Vérifie dans Explorer avant de la renvoyer.');
+      btn.disabled=false; btn.innerHTML='✓ Envoyer';
+      goToStep(1);
+      return;
+    }
+
+    btn.innerHTML='<span class="loading"></span> Envoi...';
+
     const ext = fileData.name.split('.').pop();
     const path = `${currentUser.id}/${Date.now()}.${ext}`;
     const {error: upErr} = await sb.storage.from('exams').upload(path, fileData);
@@ -1063,6 +1147,7 @@ async function submitContribution(){
     const {error: dbErr} = await sb.from('exams').insert({
       level: formData.level,
       subject: formData.subject,
+      paper: formData.paper,
       year: parseInt(formData.year),
       board: formData.board,
       format: formData.format,
@@ -1104,7 +1189,7 @@ async function loadSubmissions(){
         <div style="background:var(--bg);padding:1.3rem;border-radius:var(--r-md);margin-bottom:.9rem;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;">
             <div style="flex:1;">
-              <h3 style="font-size:1rem;margin-bottom:.3rem;">${_esc(sub.subject)} — ${sub.year}</h3>
+              <h3 style="font-size:1rem;margin-bottom:.3rem;">${_esc(sub.subject)}${sub.paper ? ` — ${_esc(sub.paper)}` : ''} — ${sub.year}</h3>
               <p style="color:var(--slate-lt);font-size:.85rem;">${_esc(sub.file_name||'')}</p>
             </div>
             <span style="background:var(--navy);color:var(--white);padding:.4rem .9rem;border-radius:50px;font-size:.78rem;font-weight:700;white-space:nowrap;">${statusLabels[sub.status]||sub.status}</span>
