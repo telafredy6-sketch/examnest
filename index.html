@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamNest — Épreuves du Cameroun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   EXAMNEST — Design system
+   Palette : bleu marine professionnel, plateforme éducative
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --navy:       #0F2A4A;
+  --navy-dk:    #091B33;
+  --navy-lt:    #1E4470;
+  --blue:       #2563EB;
+  --blue-lt:    #EAF1FE;
+  --slate:      #334155;
+  --slate-lt:   #64748B;
+  --bg:         #F6F8FB;
+  --surface:    #FFFFFF;
+  --line:       #E2E8F0;
+  --gold:       #C89B3C;
+  --red:        #DC2626;
+  --red-bg:     #FEF0EF;
+  --green:      #16A34A;
+  --green-bg:   #EFFAF2;
+
+  --display: 'Manrope', sans-serif;
+  --sans:    'Inter', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --maxw: 1180px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--slate);
+  line-height:1.6;
+  overflow-x:hidden;
+  min-width:0;
+}
+img,svg{max-width:100%;display:block;}
+
+h1,h2,h3,.display{ font-family:var(--display); color:var(--navy); letter-spacing:-.01em; }
+
+.page{display:none;animation:fadeIn .3s ease-out;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── NAV ── */
+nav{
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:100;
+}
+.nav-container{
+  max-width:var(--maxw);margin:0 auto;padding:.85rem 1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:1rem;flex-wrap:wrap;
+}
+.logo{
+  cursor:pointer;display:flex;align-items:center;flex-shrink:0;
+}
+.logo-img{height:40px;width:auto;display:block;}
+.nav-links{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;}
+.nav-links > button{
+  color:var(--slate-lt);text-decoration:none;font-weight:600;cursor:pointer;
+  background:none;border:none;font-size:.92rem;font-family:var(--sans);
+  padding:.4rem 0;transition:color .2s;white-space:nowrap;
+}
+.nav-links > button:hover{color:var(--navy);}
+.nav-links > button.active{color:var(--blue);}
+
+.btn-auth{
+  padding:.55rem 1.3rem;background:var(--blue);color:#fff;
+  border:none;border-radius:var(--r-sm);cursor:pointer;font-weight:700;
+  font-family:var(--sans);font-size:.88rem;transition:all .2s;white-space:nowrap;
+}
+.btn-auth:hover{background:#1D4ED8;}
+
+.user-menu{position:relative;flex-shrink:0;}
+.user-trigger{
+  display:flex;align-items:center;gap:.55rem;cursor:pointer;
+  padding:.35rem .7rem .35rem .35rem;border-radius:50px;
+  border:1.5px solid var(--line);background:var(--surface);
+  transition:all .2s;
+}
+.user-trigger:hover{border-color:var(--blue);background:var(--blue-lt);}
+.user-trigger.active{border-color:var(--blue);background:var(--blue-lt);}
+.user-avatar{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:.78rem;
+}
+.user-trigger-name{
+  font-size:.86rem;font-weight:700;color:var(--navy);
+  max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.user-trigger-caret{
+  color:var(--slate-lt);font-size:.65rem;transition:transform .2s;
+}
+.user-trigger.active .user-trigger-caret{transform:rotate(180deg);}
+
+.dropdown-menu{
+  display:none;position:absolute;top:calc(100% + 10px);right:0;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+  min-width:230px;z-index:200;box-shadow:0 12px 32px rgba(15,42,74,.16);
+  overflow:hidden;
+}
+.dropdown-menu.active{display:block;}
+.dropdown-header{
+  padding:.9rem 1.1rem;background:var(--bg);border-bottom:1px solid var(--line);
+}
+.dropdown-header-name{font-size:.88rem;font-weight:800;color:var(--navy);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dropdown-header-email{font-size:.75rem;color:var(--slate-lt);margin-top:.1rem;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dropdown-menu button{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.85rem 1.1rem;color:var(--slate);width:100%;text-align:left;
+  cursor:pointer;background:none;border:none;font-size:.9rem;font-family:var(--sans);
+  font-weight:600;transition:background .15s;
+}
+.dropdown-menu button:hover{background:var(--bg);}
+.dropdown-menu .dd-icon{font-size:1.05rem;flex-shrink:0;}
+.dropdown-menu button.dd-danger{color:var(--red);border-top:1px solid var(--line);margin-top:.2rem;}
+.dropdown-menu button.dd-danger:hover{background:var(--red-bg);}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dk) 100%);
+  color:#fff;padding:4.5rem 1.5rem;position:relative;overflow:hidden;
+}
+.hero-content{max-width:640px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#BFD4F0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  padding:.4rem .9rem;border-radius:50px;margin-bottom:1.5rem;
+}
+.hero h1{
+  color:#fff;font-size:clamp(1.9rem, 4.5vw, 2.9rem);font-weight:800;line-height:1.15;
+  margin-bottom:1rem;letter-spacing:-.02em;
+}
+.hero h1 span{color:#7FA8E8;}
+.hero p{font-size:1.05rem;opacity:.82;margin-bottom:2rem;max-width:520px;margin-left:auto;margin-right:auto;}
+.hero-actions{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:.8rem 1.7rem;border:none;border-radius:var(--r-sm);font-weight:700;
+  cursor:pointer;transition:all .2s;font-size:.92rem;font-family:var(--sans);
+  display:inline-flex;align-items:center;gap:.5rem;justify-content:center;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:#1D4ED8;transform:translateY(-1px);}
+.btn-secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);}
+.btn-secondary:hover{background:rgba(255,255,255,.16);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy:hover{background:var(--navy-dk);}
+.btn-outline{background:transparent;color:var(--navy);border:1.5px solid var(--line);}
+.btn-outline:hover{background:var(--bg);border-color:var(--navy);}
+.btn-danger{background:var(--red);color:#fff;}
+.btn-danger:hover{background:#B91C1C;}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none !important;}
+.btn-google{
+  background:var(--surface);color:var(--slate);border:1.5px solid var(--line);
+  width:100%;padding:.8rem;
+}
+.btn-google:hover{background:var(--bg);}
+
+.container{max-width:var(--maxw);margin:0 auto;padding:3rem 1.5rem;}
+
+/* ── SECTION HEADERS ── */
+.sec-eyebrow{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:.5rem;font-weight:700;
+}
+.sec-title{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:800;margin-bottom:.55rem;}
+.sec-sub{color:var(--slate-lt);font-size:.98rem;max-width:560px;margin-bottom:2.2rem;}
+
+/* ── FEATURE GRID ── */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin:1.8rem 0;}
+.feature-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:1.75rem 1.5rem;transition:all .2s;min-width:0;
+}
+.feature-card:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(15,42,74,.06);}
+.feature-icon{
+  width:42px;height:42px;border-radius:10px;background:var(--blue-lt);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:.9rem;
+}
+.feature-card h3{font-size:1.05rem;margin-bottom:.4rem;font-weight:700;}
+.feature-card p{color:var(--slate-lt);font-size:.87rem;}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin:1.8rem 0;}
+.stat-box{background:var(--surface);padding:1.5rem 1.2rem;text-align:center;min-width:0;}
+.stat-number{font-family:var(--display);font-size:1.8rem;font-weight:800;color:var(--navy);}
+.stat-label{color:var(--slate-lt);font-size:.78rem;margin-top:.25rem;font-weight:600;}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:1.3rem;min-width:0;}
+label{display:block;margin-bottom:.4rem;font-weight:700;font-size:.83rem;color:var(--navy);}
+input,select,textarea{
+  width:100%;max-width:100%;padding:.75rem .85rem;border:1.5px solid var(--line);border-radius:var(--r-sm);
+  font-size:.92rem;font-family:var(--sans);background:var(--surface);color:var(--slate);
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1);
+}
+select{cursor:pointer;}
+
+/* ── PANEL ── */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:2rem;min-width:0;}
+
+/* ── ALERTS ── */
+.alert{padding:.9rem 1.1rem;border-radius:var(--r-md);margin-bottom:1.1rem;font-size:.88rem;font-weight:600;border:1px solid;}
+.alert-success{background:var(--green-bg);color:var(--green);border-color:#BBEACB;}
+.alert-error{background:var(--red-bg);color:var(--red);border-color:#F5C6C3;}
+.alert-warning{background:#FEF6E7;color:#92600B;border-color:#F5DFA8;}
+.alert-hidden{display:none;}
+
+/* ── FILTERS / EXAM CARDS ── */
+.filters-bar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.8rem;}
+.filters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;align-items:end;}
+
+.exams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;}
+.exam-card{
+  background:var(--surface);padding:1.4rem;border-radius:var(--r-lg);border:1px solid var(--line);
+  transition:all .2s;min-width:0;
+}
+.exam-card:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(15,42,74,.07);}
+.exam-card h3{font-size:1.02rem;margin-bottom:.65rem;font-weight:700;color:var(--navy);}
+.meta{display:flex;gap:.35rem;margin-bottom:.8rem;flex-wrap:wrap;}
+.meta span{
+  background:var(--bg);padding:.25rem .6rem;border-radius:6px;font-size:.7rem;
+  font-weight:700;color:var(--slate-lt);white-space:nowrap;
+}
+.format-badge{background:var(--navy) !important;color:#fff !important;}
+.board-badge{background:var(--blue-lt) !important;color:var(--blue) !important;}
+
+/* ── PROGRESS BAR ── */
+.progress-bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:2.2rem;}
+#progressBar{height:100%;background:var(--blue);width:25%;transition:width .3s;}
+
+.loading{
+  display:inline-block;width:1rem;height:1rem;border:2px solid rgba(255,255,255,.3);
+  border-top:2px solid currentColor;border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.checkbox{display:flex;align-items:center;gap:.55rem;}
+.checkbox input[type="checkbox"]{width:auto;accent-color:var(--blue);flex-shrink:0;}
+.checkbox label{margin:0;font-weight:500;font-size:.9rem;}
+
+/* ── AUTH MODAL ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(9,27,51,.6);z-index:999;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.active{display:flex;}
+.modal-box{
+  background:var(--surface);border-radius:var(--r-lg);padding:2rem 1.75rem;max-width:400px;width:100%;
+  border:1px solid var(--line);box-shadow:0 20px 50px rgba(9,27,51,.25);position:relative;
+  max-height:90vh;overflow-y:auto;
+}
+.modal-close{
+  position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.3rem;
+  cursor:pointer;color:var(--slate-lt);line-height:1;
+}
+.auth-tabs{display:flex;gap:0;margin-bottom:1.5rem;border-bottom:1px solid var(--line);}
+.auth-tab{
+  flex:1;padding:.65rem;background:none;border:none;font-weight:700;font-size:.88rem;
+  color:var(--slate-lt);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.auth-tab.active{color:var(--blue);border-color:var(--blue);}
+.auth-divider{display:flex;align-items:center;gap:.75rem;margin:1.1rem 0;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--line);}
+.auth-divider span{font-size:.76rem;color:var(--slate-lt);font-weight:600;}
+
+/* ── LEVEL TAGS ── */
+.level-tag{
+  display:inline-block;padding:.28rem .7rem;border-radius:6px;font-size:.7rem;font-weight:800;
+  font-family:var(--mono);letter-spacing:.02em;white-space:nowrap;
+}
+.level-o{background:var(--green-bg);color:var(--green);}
+.level-a{background:var(--red-bg);color:var(--red);}
+.level-prob{background:#FEF6E7;color:#92600B;}
+.level-bac{background:var(--blue-lt);color:var(--blue);}
+
+/* ── PROMO BANNER (bas de page d'accueil) ── */
+.promo-banner{
+  max-width:var(--maxw);margin:0 auto 3rem;padding:0 1.5rem;
+}
+.promo-banner-img{
+  width:100%;height:auto;border-radius:var(--r-lg);
+  border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,42,74,.08);
+  display:block;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width:860px){
+  .nav-links{gap:1rem;}
+}
+@media (max-width:640px){
+  .hero{padding:3rem 1.25rem;}
+  .container{padding:2.2rem 1.25rem;}
+  .nav-container{padding:.75rem 1.25rem;}
+  .logo-img{height:32px;}
+  .exams-grid{grid-template-columns:1fr;}
+  .feature-grid{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .panel{padding:1.5rem;}
+  .user-trigger-name{display:none;}
+  .user-trigger{padding:.3rem;}
+  .promo-banner{padding:0 1.25rem;margin-bottom:2rem;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-container">
+    <div class="logo" onclick="goToHome()">
+      <img src="logo.png" alt="ExamNest" class="logo-img">
+    </div>
+    <div class="nav-links">
+      <button onclick="goToHome()" class="active" id="navHome">Accueil</button>
+      <button onclick="goToExplorer()" id="navExplorer">Explorer</button>
+      <button onclick="goToBoards()" id="navBoards">Boards</button>
+      <button onclick="requireAuth(goToContribute)" id="navContribute">Contribuer</button>
+      <div id="navGuest">
+        <button class="btn-auth" onclick="openAuthModal()">Se connecter</button>
+      </div>
+      <div class="user-menu" id="navUser" style="display:none;">
+        <div class="user-trigger" id="userTrigger" onclick="toggleUserMenu()">
+          <div class="user-avatar" id="userAvatarInitials">?</div>
+          <span class="user-trigger-name" id="userTriggerName">Mon compte</span>
+          <span class="user-trigger-caret">▼</span>
+        </div>
+        <div id="userDropdown" class="dropdown-menu">
+          <div class="dropdown-header">
+            <div class="dropdown-header-name" id="dropdownUserName">—</div>
+            <div class="dropdown-header-email" id="dropdownUserEmail">—</div>
+          </div>
+          <button onclick="goToProfile()"><span class="dd-icon">👤</span> Mon profil & contributions</button>
+          <button onclick="logout()" class="dd-danger"><span class="dd-icon">🚪</span> Déconnexion</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MODAL AUTHENTIFICATION ══ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="authTabLoginBtn" onclick="switchAuthTab('login')">Connexion</button>
+      <button class="auth-tab" id="authTabRegBtn" onclick="switchAuthTab('register')">Inscription</button>
+    </div>
+
+    <div id="authAlert" class="alert alert-error alert-hidden"></div>
+
+    <div class="form-group" id="authNameGroup" style="display:none;">
+      <label>Nom complet</label>
+      <input type="text" id="authName" placeholder="Ex: Fredy Tela">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="authEmail" placeholder="toi@exemple.com">
+    </div>
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" id="authPassword" placeholder="••••••••">
+    </div>
+    <div id="authForgotWrap" style="text-align:right;margin-top:-.8rem;margin-bottom:1rem;">
+      <a href="#" onclick="event.preventDefault();openForgotPassword();" style="font-size:.8rem;color:var(--navy);font-weight:600;text-decoration:none;">Mot de passe oublié ?</a>
+    </div>
+
+    <button class="btn btn-navy" id="authSubmitBtn" style="width:100%;" onclick="submitAuth()">Se connecter</button>
+
+    <div class="auth-divider"><span>ou</span></div>
+
+    <button class="btn btn-google" onclick="loginWithGoogle()">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-3.59-13.46-8.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Continuer avec Google
+    </button>
+  </div>
+</div>
+
+<!-- ══ PAGE ACCUEIL ══ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">📚 O-Level · A-Level · Probatoire · BAC</div>
+      <h1>Les épreuves passées, <span>à portée de main</span></h1>
+      <p>ExamNest rassemble les sujets d'examens du Cameroun — GCE et système francophone — partagés par la communauté étudiante, gratuitement.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="goToExplorer()">🔍 Explorer les épreuves</button>
+        <button class="btn btn-secondary" onclick="requireAuth(goToContribute)">✍️ Contribuer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="sec-eyebrow">Pourquoi ExamNest</div>
+    <h2 class="sec-title">Construit pour les élèves camerounais</h2>
+    <p class="sec-sub">Des GCE O/A-Level aux Probatoire et Baccalauréat, tout est organisé par système, niveau, matière et année.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗂️</div>
+        <h3>Deux systèmes, une base</h3>
+        <p>Anglophone (GCE) et francophone (Probatoire/BAC) réunis, classés par board officiel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>20 ans d'archives</h3>
+        <p>Des épreuves couvrant 2005 à 2026, pour réviser sur les tendances réelles.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Communauté vérifiée</h3>
+        <p>Chaque contribution est validée avant publication — qualité garantie.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔓</div>
+        <h3>Gratuit, sans limite</h3>
+        <p>Téléchargement libre pour tous, inscription requise seulement pour contribuer.</p>
+      </div>
+    </div>
+
+    <div class="sec-eyebrow" style="margin-top:3rem;">En chiffres</div>
+    <h2 class="sec-title">La base grandit chaque semaine</h2>
+    <div class="stats">
+      <div class="stat-box"><div class="stat-number" id="statExams">—</div><div class="stat-label">Épreuves</div></div>
+      <div class="stat-box"><div class="stat-number" id="statContrib">—</div><div class="stat-label">Contributeurs</div></div>
+      <div class="stat-box"><div class="stat-number" id="statDownloads">—</div><div class="stat-label">Téléchargements</div></div>
+      <div class="stat-box"><div class="stat-number">2</div><div class="stat-label">Systèmes couverts</div></div>
+    </div>
+  </div>
+
+  <div class="promo-banner">
+    <img src="hero-ad.png" alt="Étudie avec ExamNest" class="promo-banner-img">
+  </div>
+</div>
+
+<!-- ══ PAGE EXPLORER ══ -->
+<div id="page-explorer" class="page">
+  <div class="container">
+    <div class="sec-eyebrow">Base d'épreuves</div>
+    <h1 class="sec-title">Explorer les épreuves</h1>
+    <p class="sec-sub">Filtre par système, niveau, matière, année ou board pour trouver exactement ce qu'il te faut.</p>
+
+    <div id="explorer-alert" class="alert alert-error alert-hidden"></div>
+
+    <div class="filters-bar">
+      <div class="filters-grid">
+        <div class="form-group" style="margin:0;">
+          <label>Système</label>
+          <select id="search-level" onchange="onExplorerLevelChange()">
+            <option value="">Tous</option>
+            <option value="o-level">O-Level (GCE)</option>
+            <option value="a-level">A-Level (GCE)</option>
+            <option value="probatoire">Probatoire</option>
+            <option value="baccalaureat">Baccalauréat</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>Matière</label>
+          <select id="search-subject"><option value="">Toutes</option></select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>Année</label>
+          <select id="search-year"><option value="">Toutes</option></select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>Board</label>
+          <select id="search-board">
+            <option value="">Tous</option>
+            <option value="GCE Board">Cameroon GCE Board</option>
+            <option value="MINESEC">MINESEC</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <button class="btn btn-navy" style="width:100%;" onclick="searchExams()">🔍 Rechercher</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="exams-results">
+      <div class="panel" style="text-align:center;">
+        <p style="color:var(--slate-lt);font-size:1.05rem;">👋 Choisis tes filtres puis clique sur « Rechercher ».</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE CONTRIBUER ══ -->
+<div id="page-contribute" class="page">
+  <div class="container" style="max-width:760px;">
+    <div class="sec-eyebrow">Communauté</div>
+    <h1 class="sec-title">Contribuer une épreuve</h1>
+    <p class="sec-sub">Partage une épreuve que tu as en ta possession. Elle sera vérifiée avant publication.</p>
+    <div id="contribute-alert" class="alert alert-error alert-hidden"></div>
+
+    <div class="progress-bar"><div id="progressBar"></div></div>
+
+    <div id="step-1" class="panel">
+      <h2 style="font-size:1.3rem;margin-bottom:.3rem;">Étape 1 / 4 — Informations</h2>
+      <p style="color:var(--slate-lt);font-size:.88rem;margin-bottom:1.6rem;">Décris l'épreuve que tu veux partager.</p>
+
+      <div class="form-group">
+        <label>Système / Niveau</label>
+        <select id="form-level" onchange="onContributeLevelChange()">
+          <option value="">Sélectionne un niveau</option>
+          <option value="o-level">O-Level (GCE)</option>
+          <option value="a-level">A-Level (GCE)</option>
+          <option value="probatoire">Probatoire</option>
+          <option value="baccalaureat">Baccalauréat</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Matière</label>
+        <select id="form-subject"><option value="">Choisis d'abord un niveau</option></select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="form-group">
+          <label>Année de session</label>
+          <select id="form-year"></select>
+        </div>
+        <div class="form-group">
+          <label>Board</label>
+          <select id="form-board">
+            <option value="GCE Board">Cameroon GCE Board</option>
+            <option value="MINESEC">MINESEC</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Format du fichier</label>
+        <div style="display:flex;gap:1.2rem;flex-wrap:wrap;">
+          <label class="checkbox"><input type="radio" name="format" value="pdf" checked> PDF</label>
+          <label class="checkbox"><input type="radio" name="format" value="image"> Image</label>
+          <label class="checkbox"><input type="radio" name="format" value="word"> Word</label>
+        </div>
+      </div>
+
+      <button class="btn btn-navy" onclick="goToStep(2)" style="width:100%;">Continuer →</button>
+    </div>
+
+    <div id="step-2" class="panel" style="display:none;">
+      <h2 style="font-size:1.3rem;margin-bottom:.3rem;">Étape 2 / 4 — Fichier</h2>
+      <p style="color:var(--slate-lt);font-size:.88rem;margin-bottom:1.6rem;">Ajoute le fichier de l'épreuve (max. 15 Mo).</p>
+
+      <div class="form-group">
+        <div id="dropZone" style="border:2px dashed var(--line);padding:2.4rem;border-radius:var(--r-lg);text-align:center;cursor:pointer;transition:all .2s;">
+          <div style="font-size:2rem;margin-bottom:.8rem;">📁</div>
+          <p style="margin-bottom:.4rem;font-weight:600;">Clique ou glisse ton fichier ici</p>
+          <p style="color:var(--slate-lt);font-size:.85rem;">PDF, image ou document Word</p>
+          <input type="file" id="file-input" style="display:none;" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+        </div>
+        <div id="file-name" style="margin-top:1rem;color:var(--navy-dk);font-weight:700;font-size:.9rem;"></div>
+      </div>
+
+      <div style="display:flex;gap:1rem;">
+        <button class="btn btn-outline" onclick="goToStep(1)" style="flex:1;">← Retour</button>
+        <button class="btn btn-navy" onclick="goToStep(3)" style="flex:1;">Continuer →</button>
+      </div>
+    </div>
+
+    <div id="step-3" class="panel" style="display:none;">
+      <h2 style="font-size:1.3rem;margin-bottom:.3rem;">Étape 3 / 4 — Vérification</h2>
+      <p style="color:var(--slate-lt);font-size:.88rem;margin-bottom:1.6rem;">Vérifie les informations avant l'envoi.</p>
+
+      <div style="background:var(--bg);padding:1.4rem;border-radius:var(--r-md);margin-bottom:1.6rem;font-size:.92rem;">
+        <p style="margin-bottom:.5rem;"><strong>Niveau :</strong> <span id="prev-level"></span></p>
+        <p style="margin-bottom:.5rem;"><strong>Matière :</strong> <span id="prev-subject"></span></p>
+        <p style="margin-bottom:.5rem;"><strong>Année :</strong> <span id="prev-year"></span></p>
+        <p style="margin-bottom:.5rem;"><strong>Board :</strong> <span id="prev-board"></span></p>
+        <p><strong>Format :</strong> <span id="prev-format"></span></p>
+      </div>
+
+      <div id="final-preview" style="background:var(--bg);padding:1.6rem;border-radius:var(--r-md);text-align:center;margin-bottom:1.6rem;"></div>
+
+      <div class="checkbox" style="margin-bottom:1.6rem;">
+        <input type="checkbox" id="accept-terms">
+        <label>J'accepte les conditions d'utilisation d'ExamNest</label>
+      </div>
+
+      <div style="display:flex;gap:1rem;">
+        <button class="btn btn-outline" onclick="goToStep(2)" style="flex:1;">← Retour</button>
+        <button class="btn btn-navy" id="submit-btn" onclick="submitContribution()" style="flex:1;" disabled>✓ Envoyer</button>
+      </div>
+    </div>
+
+    <div id="step-4" class="panel" style="display:none;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--green-bg);color:var(--green);
+        display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1.3rem;">✓</div>
+      <h2 style="font-size:1.3rem;margin-bottom:.5rem;">Merci pour ta contribution !</h2>
+      <p style="color:var(--slate-lt);margin-bottom:1.4rem;">Ton épreuve est en cours de vérification par l'équipe.</p>
+      <div style="background:var(--bg);padding:1.3rem;border-radius:var(--r-md);margin-bottom:1.6rem;">
+        <p style="color:var(--slate-lt);font-size:.82rem;">Numéro de ticket</p>
+        <p style="font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--navy);" id="ticket-number">—</p>
+      </div>
+      <button class="btn btn-navy" onclick="goToHome()" style="width:100%;">Retour à l'accueil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE PROFIL ══ -->
+<div id="page-profile" class="page">
+  <div class="container">
+    <div class="sec-eyebrow">Ton espace</div>
+    <h1 class="sec-title">Mon profil</h1>
+
+    <div class="stats" style="margin-bottom:2rem;">
+      <div class="stat-box"><div class="stat-number" id="user-contributions">0</div><div class="stat-label">Contributions</div></div>
+      <div class="stat-box"><div class="stat-number" id="user-downloads">0</div><div class="stat-label">Téléchargements</div></div>
+      <div class="stat-box"><div class="stat-number" id="user-approved">0</div><div class="stat-label">Approuvées</div></div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.2rem;margin-bottom:1.2rem;">Mes contributions</h2>
+      <div id="submissions-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE BOARDS ══ -->
+<div id="page-boards" class="page">
+  <div class="container">
+    <div class="sec-eyebrow">Organismes officiels</div>
+    <h1 class="sec-title">Boards & systèmes d'examen</h1>
+    <p class="sec-sub">Le Cameroun compte deux grands systèmes éducatifs, chacun rattaché à son propre board.</p>
+
+    <div class="feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));">
+      <div class="feature-card">
+        <div class="feature-icon">🇬🇧</div>
+        <h3>Cameroon GCE Board</h3>
+        <p style="margin-bottom:1rem;">Organise les examens du système anglophone : O-Level et A-Level, selon le modèle britannique adapté au Cameroun.</p>
+        <div class="meta">
+          <span class="level-tag level-o">O-LEVEL</span>
+          <span class="level-tag level-a">A-LEVEL</span>
+        </div>
+        <button class="btn btn-outline" style="margin-top:1.2rem;width:100%;" onclick="goToExplorerWithBoard('GCE Board')">Voir les épreuves →</button>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🇫🇷</div>
+        <h3>MINESEC</h3>
+        <p style="margin-bottom:1rem;">Ministère des Enseignements Secondaires — supervise le Probatoire et le Baccalauréat du système francophone.</p>
+        <div class="meta">
+          <span class="level-tag level-prob">PROBATOIRE</span>
+          <span class="level-tag level-bac">BAC</span>
+        </div>
+        <button class="btn btn-outline" style="margin-top:1.2rem;width:100%;" onclick="goToExplorerWithBoard('MINESEC')">Voir les épreuves →</button>
+      </div>
+    </div>
+
+    <div class="sec-eyebrow" style="margin-top:3rem;">Matières couvertes</div>
+    <h2 class="sec-title">Par système</h2>
+    <div class="feature-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <div class="panel">
+        <span class="level-tag level-o" style="margin-bottom:.8rem;display:inline-block;">O-LEVEL</span>
+        <p style="font-size:.88rem;color:var(--slate-lt);line-height:1.9;">Biology · Mathematics · Chemistry · Physics · English Language · French · Economics · Logic · Computer Science · History · Geography · Literature in English · Additional Mathematics</p>
+      </div>
+      <div class="panel">
+        <span class="level-tag level-a" style="margin-bottom:.8rem;display:inline-block;">A-LEVEL</span>
+        <p style="font-size:.88rem;color:var(--slate-lt);line-height:1.9;">Further Mathematics · Mathematics · Biology · Physics · Chemistry · Computer Science · ICT</p>
+      </div>
+      <div class="panel">
+        <span class="level-tag level-prob" style="margin-bottom:.8rem;display:inline-block;">PROBATOIRE / BAC</span>
+        <p style="font-size:.88rem;color:var(--slate-lt);line-height:1.9;">Français · Chimie · SVT · PCT · Histoire · Géographie · Mathématiques · Philosophie · Anglais · Espagnol · Allemand · Économie · Comptabilité · Informatique · EPS</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SUPABASE SETUP
+     ⚠️ Remplace ces deux valeurs par celles de TON projet Supabase :
+     Dashboard → Project Settings → API
+     ═══════════════════════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://ejqgsbjlgisxbmdkuvvf.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVqcWdzYmpsZ2lzeGJtZGt1dnZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM4ODk0NDUsImV4cCI6MjA5OTQ2NTQ0NX0.1hTqijjhF9VzZ8_bqUhZBiXnYWPy2bw0hY9IHixvxzY';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ═══════════════════════════════════════════════════════════════
+//  DONNÉES — Matières par système
+// ═══════════════════════════════════════════════════════════════
+const SUBJECTS = {
+  'o-level': ['Biology','Mathematics','Chemistry','Physics','English Language','French','Economics','Logic','Computer Science','History','Geography','Literature in English','Additional Mathematics'],
+  'a-level': ['Further Mathematics','Mathematics','Biology','Physics','Chemistry','Computer Science','ICT'],
+  'probatoire': ['Français','Chimie','SVT','PCT','Histoire','Géographie','Mathématiques','Philosophie','Anglais','Espagnol','Allemand','Économie','Comptabilité','Informatique','EPS'],
+  'baccalaureat': ['Français','Chimie','SVT','PCT','Histoire','Géographie','Mathématiques','Philosophie','Anglais','Espagnol','Allemand','Économie','Comptabilité','Informatique','EPS']
+};
+const LEVEL_LABELS = { 'o-level':'O-Level (GCE)', 'a-level':'A-Level (GCE)', 'probatoire':'Probatoire', 'baccalaureat':'Baccalauréat' };
+const LEVEL_TAG_CLASS = { 'o-level':'level-o', 'a-level':'level-a', 'probatoire':'level-prob', 'baccalaureat':'level-bac' };
+const FORMAT_LABELS = { pdf:'PDF', image:'Image', word:'Word' };
+const YEARS = Array.from({length:2026-2005+1}, (_,i)=>2026-i); // 2026 → 2005
+
+function fillYearSelect(sel){
+  if(!sel) return;
+  sel.innerHTML = (sel.id==='search-year' ? '<option value="">Toutes</option>' : '') +
+    YEARS.map(y=>`<option value="${y}">${y}</option>`).join('');
+}
+function fillSubjectSelect(sel, level, withAllOption){
+  if(!sel) return;
+  const subs = SUBJECTS[level] || [];
+  sel.innerHTML = (withAllOption ? '<option value="">Toutes</option>' : '<option value="">Choisis d\'abord un niveau</option>') +
+    subs.map(s=>`<option value="${s}">${s}</option>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  AUTH — État courant
+// ═══════════════════════════════════════════════════════════════
+let currentUser = null;
+let authMode = 'login';
+let pendingAction = null;
+
+sb.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user || null;
+  updateAuthUI();
+  if (currentUser && pendingAction) {
+    const fn = pendingAction; pendingAction = null;
+    closeAuthModal();
+    fn();
+  }
+});
+
+function updateAuthUI(){
+  const guest = document.getElementById('navGuest');
+  const userBox = document.getElementById('navUser');
+  if(currentUser){
+    guest.style.display='none';
+    userBox.style.display='block';
+    const name = currentUser.user_metadata?.full_name || currentUser.email || '?';
+    const firstName = name.split(' ')[0];
+    document.getElementById('userAvatarInitials').textContent = name.slice(0,2).toUpperCase();
+    document.getElementById('userTriggerName').textContent = firstName;
+    document.getElementById('dropdownUserName').textContent = name;
+    document.getElementById('dropdownUserEmail').textContent = currentUser.email || '';
+  } else {
+    guest.style.display='block';
+    userBox.style.display='none';
+  }
+}
+
+function requireAuth(action){
+  if(currentUser){ action(); return; }
+  pendingAction = action;
+  openAuthModal();
+}
+
+function openAuthModal(){ document.getElementById('authModal').classList.add('active'); }
+function closeAuthModal(){
+  document.getElementById('authModal').classList.remove('active');
+  document.getElementById('authAlert').classList.add('alert-hidden');
+}
+function switchAuthTab(mode){
+  authMode = mode;
+  document.getElementById('authTabLoginBtn').classList.toggle('active', mode==='login');
+  document.getElementById('authTabRegBtn').classList.toggle('active', mode==='register');
+  document.getElementById('authNameGroup').style.display = mode==='register' ? 'block' : 'none';
+  document.getElementById('authForgotWrap').style.display = mode==='login' ? 'block' : 'none';
+  document.getElementById('authSubmitBtn').textContent = mode==='login' ? 'Se connecter' : 'Créer mon compte';
+}
+
+function showAuthAlert(msg){
+  const el = document.getElementById('authAlert');
+  el.textContent = msg;
+  el.classList.remove('alert-hidden');
+}
+
+async function submitAuth(){
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value.trim();
+  const name = document.getElementById('authName').value.trim();
+  if(!email || !password){ showAuthAlert('Remplis email et mot de passe.'); return; }
+
+  const btn = document.getElementById('authSubmitBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="loading"></span>';
+
+  try{
+    if(authMode==='login'){
+      const {error} = await sb.auth.signInWithPassword({email,password});
+      if(error) throw error;
+    } else {
+      if(!name){ showAuthAlert('Entre ton nom complet.'); btn.disabled=false; btn.textContent='Créer mon compte'; return; }
+      const {error} = await sb.auth.signUp({email,password,options:{data:{full_name:name}}});
+      if(error) throw error;
+      showAuthAlert('✅ Compte créé ! Vérifie ton email si une confirmation est requise.');
+    }
+  }catch(e){
+    showAuthAlert(_authErrorMsg(e.message));
+  }finally{
+    btn.disabled = false;
+    btn.textContent = authMode==='login' ? 'Se connecter' : 'Créer mon compte';
+  }
+}
+
+async function loginWithGoogle(){
+  try{
+    const {error} = await sb.auth.signInWithOAuth({
+      provider:'google',
+      options:{redirectTo: window.location.href}
+    });
+    if(error) throw error;
+  }catch(e){
+    showAuthAlert(_authErrorMsg(e.message));
+  }
+}
+
+function openForgotPassword(){
+  const email = document.getElementById('authEmail').value.trim();
+  if(!email){ showAuthAlert('Entre ton email d\'abord, puis reclique sur ce lien.'); return; }
+  sb.auth.resetPasswordForEmail(email).then(({error})=>{
+    if(error) showAuthAlert(_authErrorMsg(error.message));
+    else showAuthAlert('✅ Email de réinitialisation envoyé.');
+  });
+}
+
+function _authErrorMsg(msg){
+  if(/already registered/i.test(msg)) return '📧 Cet email est déjà utilisé. Connecte-toi.';
+  if(/Invalid login credentials/i.test(msg)) return '❌ Email ou mot de passe incorrect.';
+  if(/Password should be/i.test(msg)) return '🔑 Mot de passe trop court (min. 6 caractères).';
+  return '❌ ' + msg;
+}
+
+async function logout(){
+  await sb.auth.signOut();
+  toggleUserMenu(true);
+  goToHome();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showPage(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId)?.classList.add('active');
+  window.scrollTo(0,0);
+}
+function updateNav(activeId){
+  document.querySelectorAll('.nav-links > button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(activeId)?.classList.add('active');
+}
+function goToHome(){ showPage('page-home'); updateNav('navHome'); loadStats(); }
+function goToExplorer(){ showPage('page-explorer'); updateNav('navExplorer'); }
+function goToBoards(){ showPage('page-boards'); updateNav('navBoards'); }
+function goToExplorerWithBoard(board){
+  goToExplorer();
+  document.getElementById('search-board').value = board;
+  searchExams();
+}
+function goToContribute(){ showPage('page-contribute'); updateNav('navContribute'); resetForm(); }
+function goToProfile(){ showPage('page-profile'); updateNav(''); loadSubmissions(); }
+
+function toggleUserMenu(forceClose){
+  const d = document.getElementById('userDropdown');
+  const t = document.getElementById('userTrigger');
+  if(forceClose){ d.classList.remove('active'); t?.classList.remove('active'); }
+  else { d.classList.toggle('active'); t?.classList.toggle('active'); }
+}
+document.addEventListener('click',(e)=>{
+  if(!e.target.closest('.user-menu')){
+    document.getElementById('userDropdown')?.classList.remove('active');
+    document.getElementById('userTrigger')?.classList.remove('active');
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  EXPLORER — filtres dynamiques + recherche
+// ═══════════════════════════════════════════════════════════════
+function onExplorerLevelChange(){
+  const level = document.getElementById('search-level').value;
+  fillSubjectSelect(document.getElementById('search-subject'), level, true);
+}
+fillYearSelect(document.getElementById('search-year'));
+fillSubjectSelect(document.getElementById('search-subject'), '', true);
+
+async function searchExams(){
+  const level = document.getElementById('search-level').value;
+  const subject = document.getElementById('search-subject').value;
+  const year = document.getElementById('search-year').value;
+  const board = document.getElementById('search-board').value;
+
+  const resultsEl = document.getElementById('exams-results');
+  resultsEl.innerHTML = '<div class="panel" style="text-align:center;"><span class="loading" style="border-top-color:var(--navy);"></span></div>';
+
+  try{
+    let query = sb.from('exams').select('*').eq('status','approved').order('created_at',{ascending:false});
+    if(level) query = query.eq('level', level);
+    if(subject) query = query.eq('subject', subject);
+    if(year) query = query.eq('year', parseInt(year));
+    if(board) query = query.eq('board', board);
+
+    const {data, error} = await query;
+    if(error) throw error;
+
+    if(!data || !data.length){
+      resultsEl.innerHTML = '<div class="panel" style="text-align:center;"><p style="color:var(--slate-lt);">Aucune épreuve trouvée pour ces critères.</p></div>';
+      return;
+    }
+
+    resultsEl.innerHTML = '<div class="exams-grid">' + data.map(exam=>`
+      <div class="exam-card">
+        <h3>${_esc(exam.subject)}</h3>
+        <div class="meta">
+          <span class="level-tag ${LEVEL_TAG_CLASS[exam.level]||''}">${LEVEL_LABELS[exam.level]||exam.level}</span>
+          <span class="format-badge">${FORMAT_LABELS[exam.format]||exam.format}</span>
+          <span class="board-badge">${_esc(exam.board||'')}</span>
+        </div>
+        <p style="color:var(--slate-lt);font-size:.85rem;">📅 Session ${exam.year}</p>
+        <p style="color:var(--slate-lt);font-size:.8rem;margin-top:.3rem;">📥 ${exam.downloads||0} téléchargement(s)</p>
+        <button class="btn btn-navy" style="width:100%;margin-top:1rem;" onclick="downloadExam('${exam.id}','${_esc(exam.file_path)}')">📥 Télécharger</button>
+      </div>
+    `).join('') + '</div>';
+  }catch(e){
+    resultsEl.innerHTML = '<div class="panel" style="text-align:center;"><p style="color:var(--red);">Erreur de chargement des épreuves.</p></div>';
+  }
+}
+
+async function downloadExam(examId, filePath){
+  try{
+    const {data,error} = await sb.storage.from('exams').createSignedUrl(filePath, 60);
+    if(error) throw error;
+    window.open(data.signedUrl, '_blank');
+    sb.rpc('increment_exam_downloads', {exam_id: examId}).then(()=>{}).catch(()=>{});
+  }catch(e){
+    alert('❌ Erreur lors du téléchargement.');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  CONTRIBUER — formulaire multi-étapes
+// ═══════════════════════════════════════════════════════════════
+let currentStep = 1;
+let fileData = null;
+let formData = {};
+
+function onContributeLevelChange(){
+  const level = document.getElementById('form-level').value;
+  fillSubjectSelect(document.getElementById('form-subject'), level, false);
+}
+fillYearSelect(document.getElementById('form-year'));
+
+function goToStep(step){
+  for(let i=1;i<=4;i++){ const el=document.getElementById(`step-${i}`); if(el) el.style.display='none'; }
+  document.getElementById(`step-${step}`).style.display='block';
+  currentStep = step;
+  document.getElementById('progressBar').style.width = (step*25)+'%';
+  if(step===3) updatePreview();
+  window.scrollTo(0,0);
+}
+
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('file-input');
+dropZone?.addEventListener('click', ()=>fileInput?.click());
+dropZone?.addEventListener('dragover',(e)=>{e.preventDefault();dropZone.style.background='var(--bg)';});
+dropZone?.addEventListener('dragleave', ()=>{dropZone.style.background='';});
+dropZone?.addEventListener('drop',(e)=>{
+  e.preventDefault(); dropZone.style.background='';
+  if(e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+fileInput?.addEventListener('change',(e)=>{ if(e.target.files.length) handleFile(e.target.files[0]); });
+
+function handleFile(file){
+  if(file.size > 15*1024*1024){ alert('❌ Fichier trop volumineux (max 15 Mo).'); return; }
+  fileData = file;
+  document.getElementById('file-name').textContent = `✓ ${file.name} (${(file.size/1024/1024).toFixed(2)} Mo)`;
+}
+
+function resetForm(){
+  currentStep=1; fileData=null; formData={};
+  goToStep(1);
+  document.querySelectorAll('#page-contribute input, #page-contribute select').forEach(el=>{ if(el.type!=='radio') el.value=''; });
+  document.getElementById('form-subject').innerHTML = '<option value="">Choisis d\'abord un niveau</option>';
+  document.getElementById('file-name').textContent='';
+  document.getElementById('accept-terms').checked=false;
+  document.getElementById('submit-btn').disabled=true;
+}
+
+function updatePreview(){
+  formData.level = document.getElementById('form-level').value;
+  formData.subject = document.getElementById('form-subject').value;
+  formData.year = document.getElementById('form-year').value;
+  formData.board = document.getElementById('form-board').value;
+  formData.format = document.querySelector('input[name="format"]:checked')?.value || '';
+
+  document.getElementById('prev-level').textContent = LEVEL_LABELS[formData.level]||formData.level;
+  document.getElementById('prev-subject').textContent = formData.subject;
+  document.getElementById('prev-year').textContent = formData.year;
+  document.getElementById('prev-board').textContent = formData.board;
+  document.getElementById('prev-format').textContent = FORMAT_LABELS[formData.format]||formData.format;
+
+  const preview = document.getElementById('final-preview');
+  preview.innerHTML='';
+  if(fileData?.type.startsWith('image/')){
+    const reader = new FileReader();
+    reader.onload=(e)=>{ preview.innerHTML = `<img src="${e.target.result}" style="max-width:100%;max-height:280px;border-radius:var(--r-md);">`; };
+    reader.readAsDataURL(fileData);
+  } else {
+    preview.innerHTML = `<div style="font-size:3rem;">📄</div><p style="margin-top:.6rem;font-weight:600;">${fileData?.name||'Fichier'}</p>`;
+  }
+}
+
+document.getElementById('accept-terms')?.addEventListener('change',(e)=>{
+  document.getElementById('submit-btn').disabled = !e.target.checked;
+});
+
+async function submitContribution(){
+  if(!fileData){ alert('❌ Sélectionne un fichier.'); return; }
+  if(!currentUser){ openAuthModal(); return; }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled=true; btn.innerHTML='<span class="loading"></span> Envoi...';
+
+  try{
+    const ext = fileData.name.split('.').pop();
+    const path = `${currentUser.id}/${Date.now()}.${ext}`;
+    const {error: upErr} = await sb.storage.from('exams').upload(path, fileData);
+    if(upErr) throw upErr;
+
+    const ticketId = `TKT-${new Date().getFullYear()}-${Math.random().toString(36).substring(2,10).toUpperCase()}`;
+
+    const {error: dbErr} = await sb.from('exams').insert({
+      level: formData.level,
+      subject: formData.subject,
+      year: parseInt(formData.year),
+      board: formData.board,
+      format: formData.format,
+      file_path: path,
+      file_name: fileData.name,
+      status: 'pending',
+      uploaded_by: currentUser.id,
+      ticket_id: ticketId,
+      downloads: 0
+    });
+    if(dbErr) throw dbErr;
+
+    document.getElementById('ticket-number').textContent = ticketId;
+    goToStep(4);
+  }catch(e){
+    alert('❌ Erreur lors de l\'envoi : ' + e.message);
+  }finally{
+    btn.disabled=false; btn.innerHTML='✓ Envoyer';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  PROFIL
+// ═══════════════════════════════════════════════════════════════
+async function loadSubmissions(){
+  const listEl = document.getElementById('submissions-list');
+  if(!currentUser){ listEl.innerHTML='<p style="color:var(--slate-lt);">Connecte-toi pour voir tes contributions.</p>'; return; }
+  listEl.innerHTML = '<span class="loading" style="border-top-color:var(--navy);"></span>';
+
+  try{
+    const {data,error} = await sb.from('exams').select('*').eq('uploaded_by',currentUser.id).order('created_at',{ascending:false});
+    if(error) throw error;
+
+    const statusLabels = {pending:'⏳ En attente', approved:'✅ Approuvée', rejected:'❌ Rejetée'};
+    if(!data || !data.length){
+      listEl.innerHTML = '<p style="color:var(--slate-lt);">Tu n\'as pas encore contribué d\'épreuve.</p>';
+    } else {
+      listEl.innerHTML = data.map(sub=>`
+        <div style="background:var(--bg);padding:1.3rem;border-radius:var(--r-md);margin-bottom:.9rem;">
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;">
+            <div style="flex:1;">
+              <h3 style="font-size:1rem;margin-bottom:.3rem;">${_esc(sub.subject)} — ${sub.year}</h3>
+              <p style="color:var(--slate-lt);font-size:.85rem;">${_esc(sub.file_name||'')}</p>
+            </div>
+            <span style="background:var(--navy);color:var(--white);padding:.4rem .9rem;border-radius:50px;font-size:.78rem;font-weight:700;white-space:nowrap;">${statusLabels[sub.status]||sub.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('user-contributions').textContent = data?.length || 0;
+    document.getElementById('user-approved').textContent = data?.filter(s=>s.status==='approved').length || 0;
+    const totalDl = (data||[]).reduce((a,s)=>a+(s.downloads||0),0);
+    document.getElementById('user-downloads').textContent = totalDl;
+  }catch(e){
+    listEl.innerHTML = '<p style="color:var(--red);">Erreur de chargement.</p>';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  STATS ACCUEIL
+// ═══════════════════════════════════════════════════════════════
+async function loadStats(){
+  try{
+    const {count: examCount} = await sb.from('exams').select('*',{count:'exact',head:true}).eq('status','approved');
+    const {data: dlData} = await sb.from('exams').select('downloads').eq('status','approved');
+    const totalDl = (dlData||[]).reduce((a,e)=>a+(e.downloads||0),0);
+    const {data: contribData} = await sb.from('exams').select('uploaded_by').eq('status','approved');
+    const uniqueContribs = new Set((contribData||[]).map(e=>e.uploaded_by)).size;
+
+    document.getElementById('statExams').textContent = examCount ?? '—';
+    document.getElementById('statContrib').textContent = uniqueContribs || '—';
+    document.getElementById('statDownloads').textContent = totalDl || '—';
+  }catch(e){
+    document.getElementById('statExams').textContent = '—';
+  }
+}
+
+function _esc(str){
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════════
+window.addEventListener('load', async ()=>{
+  const {data:{session}} = await sb.auth.getSession();
+  currentUser = session?.user || null;
+  updateAuthUI();
+  goToHome();
+});
+</script>
+</body>
+</html>
