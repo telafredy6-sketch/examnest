@@ -32,21 +32,21 @@
    Palette : bleu marine professionnel, plateforme éducative
    ═══════════════════════════════════════════════════════════════ */
 :root{
-  --navy:       #0F2A4A;
-  --navy-dk:    #091B33;
-  --navy-lt:    #1E4470;
-  --blue:       #2563EB;
-  --blue-lt:    #EAF1FE;
-  --slate:      #334155;
-  --slate-lt:   #64748B;
-  --bg:         #F6F8FB;
-  --surface:    #FFFFFF;
-  --line:       #E2E8F0;
-  --gold:       #C89B3C;
-  --red:        #DC2626;
-  --red-bg:     #FEF0EF;
-  --green:      #16A34A;
-  --green-bg:   #EFFAF2;
+  --navy:       #1FAA5F;
+  --navy-dk:    #0F2A1D;
+  --navy-lt:    #26C46E;
+  --blue:       #1FAA5F;
+  --blue-lt:    #0F2A1D;
+  --slate:      #E7EDE9;
+  --slate-lt:   #8FA096;
+  --bg:         #0A0C0B;
+  --surface:    #111512;
+  --line:       #1E251F;
+  --gold:       #E8A03A;
+  --red:        #E15B5B;
+  --red-bg:     #2A1414;
+  --green:      #1FAA5F;
+  --green-bg:   #0F2A1D;
 
   --display: 'Manrope', sans-serif;
   --sans:    'Inter', sans-serif;
@@ -88,9 +88,16 @@ nav{
   gap:1rem;flex-wrap:wrap;
 }
 .logo{
-  cursor:pointer;display:flex;align-items:center;flex-shrink:0;
+  cursor:pointer;display:flex;align-items:center;gap:.6rem;flex-shrink:0;
 }
 .logo-img{height:40px;width:auto;display:block;}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-dk));
+  display:flex;align-items:center;justify-content:center;
+  color:#06110A;font-weight:800;font-size:14px;
+}
+.logo-text{font-family:var(--display);font-weight:800;font-size:1.05rem;color:var(--text,#E7EDE9);}
 .nav-links{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;}
 .nav-links > button{
   color:var(--slate-lt);text-decoration:none;font-weight:600;cursor:pointer;
@@ -101,11 +108,11 @@ nav{
 .nav-links > button.active{color:var(--blue);}
 
 .btn-auth{
-  padding:.55rem 1.3rem;background:var(--blue);color:#fff;
+  padding:.55rem 1.3rem;background:var(--blue);color:#06110A;
   border:none;border-radius:var(--r-sm);cursor:pointer;font-weight:700;
   font-family:var(--sans);font-size:.88rem;transition:all .2s;white-space:nowrap;
 }
-.btn-auth:hover{background:#1D4ED8;}
+.btn-auth:hover{background:#26C46E;}
 
 .user-menu{position:static;flex-shrink:0;}
 .user-trigger{
@@ -120,7 +127,7 @@ nav{
   width:34px;height:34px;border-radius:50%;flex-shrink:0;
   background:var(--navy);
   display:flex;align-items:center;justify-content:center;
-  color:#fff;font-weight:700;font-size:.78rem;
+  color:#06110A;font-weight:700;font-size:.78rem;
 }
 .user-trigger-name{
   font-size:.86rem;font-weight:700;color:var(--navy);
@@ -165,7 +172,7 @@ nav{
 .hero-eyebrow{
   display:inline-flex;align-items:center;gap:.5rem;
   font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
-  color:#BFD4F0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  color:#8FA096;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
   padding:.4rem .9rem;border-radius:50px;margin-bottom:1.5rem;
 }
 .hero h1{
@@ -183,16 +190,16 @@ nav{
   display:inline-flex;align-items:center;gap:.5rem;justify-content:center;
   white-space:nowrap;
 }
-.btn-primary{background:var(--blue);color:#fff;}
-.btn-primary:hover{background:#1D4ED8;transform:translateY(-1px);}
+.btn-primary{background:var(--blue);color:#06110A;}
+.btn-primary:hover{background:#26C46E;transform:translateY(-1px);}
 .btn-secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);}
 .btn-secondary:hover{background:rgba(255,255,255,.16);}
-.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy{background:var(--navy);color:#06110A;}
 .btn-navy:hover{background:var(--navy-dk);}
 .btn-outline{background:transparent;color:var(--navy);border:1.5px solid var(--line);}
 .btn-outline:hover{background:var(--bg);border-color:var(--navy);}
 .btn-danger{background:var(--red);color:#fff;}
-.btn-danger:hover{background:#B91C1C;}
+.btn-danger:hover{background:#C23838;}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none !important;}
 .btn-google{
   background:var(--surface);color:var(--slate);border:1.5px solid var(--line);
@@ -248,9 +255,9 @@ select{cursor:pointer;}
 
 /* ── ALERTS ── */
 .alert{padding:.9rem 1.1rem;border-radius:var(--r-md);margin-bottom:1.1rem;font-size:.88rem;font-weight:600;border:1px solid;}
-.alert-success{background:var(--green-bg);color:var(--green);border-color:#BBEACB;}
-.alert-error{background:var(--red-bg);color:var(--red);border-color:#F5C6C3;}
-.alert-warning{background:#FEF6E7;color:#92600B;border-color:#F5DFA8;}
+.alert-success{background:var(--green-bg);color:var(--green);border-color:#1E4A2E;}
+.alert-error{background:var(--red-bg);color:var(--red);border-color:#4A2020;}
+.alert-warning{background:#2A2010;color:#E8A03A;border-color:#4A3A14;}
 .alert-hidden{display:none;}
 
 /* ── FILTERS / EXAM CARDS ── */
@@ -269,7 +276,7 @@ select{cursor:pointer;}
   background:var(--bg);padding:.25rem .6rem;border-radius:6px;font-size:.7rem;
   font-weight:700;color:var(--slate-lt);white-space:nowrap;
 }
-.format-badge{background:var(--navy) !important;color:#fff !important;}
+.format-badge{background:var(--navy) !important;color:#06110A !important;}
 .board-badge{background:var(--blue-lt) !important;color:var(--blue) !important;}
 
 /* ── PROGRESS BAR ── */
@@ -318,7 +325,7 @@ select{cursor:pointer;}
 }
 .level-o{background:var(--green-bg);color:var(--green);}
 .level-a{background:var(--red-bg);color:var(--red);}
-.level-prob{background:#FEF6E7;color:#92600B;}
+.level-prob{background:#2A2010;color:#E8A03A;}
 .level-bac{background:var(--blue-lt);color:var(--blue);}
 
 /* ── PROMO BANNER (bas de page d'accueil) ── */
@@ -349,19 +356,49 @@ select{cursor:pointer;}
   .dropdown-menu{right:1.25rem;}
   .promo-banner{padding:0 1.25rem;margin-bottom:2rem;}
 }
+/* ── QUESTGEN — styles additionnels ── */
+.chip-grid{display:flex;flex-wrap:wrap;gap:.6rem;}
+.chip{
+  padding:.55rem 1rem;border-radius:var(--r-sm);border:1px solid var(--line);
+  background:var(--bg);color:var(--slate);font-size:.85rem;cursor:pointer;font-family:inherit;
+}
+.chip.active{border-color:var(--navy);background:var(--green-bg);color:var(--navy);font-weight:600;}
+
+.upload-zone{
+  border:2px dashed var(--line);padding:2rem;border-radius:var(--r-lg);text-align:center;
+  cursor:pointer;transition:all .2s;
+}
+.upload-zone:hover{border-color:var(--navy);}
+.upload-zone.has-file{border-color:var(--navy-dk);background:var(--green-bg);}
+
+.q-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:1.2rem;margin-bottom:.9rem;}
+.q-header{display:flex;justify-content:space-between;margin-bottom:.6rem;}
+.q-num{font-size:.78rem;font-weight:700;color:var(--navy);}
+.q-topic{font-size:.75rem;color:var(--slate-lt);}
+.q-text{font-size:.95rem;line-height:1.55;margin-bottom:.8rem;color:var(--slate);}
+.q-option{
+  display:flex;align-items:center;gap:.6rem;font-size:.85rem;padding:.6rem .8rem;
+  border-radius:7px;background:var(--bg);border:1px solid var(--line);color:var(--slate-lt);
+  cursor:pointer;margin-bottom:.4rem;
+}
+.q-option.selected{border-color:var(--navy-dk);color:var(--navy);background:var(--green-bg);}
 </style>
 </head>
 <body>
 <nav>
   <div class="nav-container">
     <div class="logo" onclick="goToHome()">
-      <img src="logo.png" alt="ExamNest" class="logo-img">
+      <div class="logo-mark">EQ</div>
+      <span class="logo-text">ExamNest</span>
     </div>
     <div class="nav-links">
       <button onclick="goToHome()" class="active" id="navHome">Accueil</button>
       <button onclick="goToExplorer()" id="navExplorer">Explorer</button>
       <button onclick="goToBoards()" id="navBoards">Boards</button>
       <button onclick="requireAuth(goToContribute)" id="navContribute">Contribuer</button>
+      <button onclick="requireAuth(goToConfig)" id="navConfig">Générer</button>
+      <button onclick="requireAuth(goToSchedules)" id="navSchedules">Routines</button>
+      <button onclick="requireAuth(goToProgress)" id="navProgress">Évolution</button>
       <div id="navGuest">
         <button class="btn-auth" onclick="openAuthModal()">Se connecter</button>
       </div>
@@ -473,9 +510,6 @@ select{cursor:pointer;}
     </div>
   </div>
 
-  <div class="promo-banner">
-    <img src="hero-ad.png" alt="Étudie avec ExamNest" class="promo-banner-img">
-  </div>
 </div>
 
 <!-- ══ PAGE EXPLORER ══ -->
@@ -720,6 +754,175 @@ select{cursor:pointer;}
         <p style="font-size:.88rem;color:var(--slate-lt);line-height:1.9;">Français · Chimie · SVT · PCT · Histoire · Géographie · Mathématiques · Philosophie · Anglais · Espagnol · Allemand · Économie · Comptabilité · Informatique · EPS</p>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ══ MODAL CLE API (QuestGen) ══ -->
+<div class="modal-overlay" id="apiKeyModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeApiKeyModal()">✕</button>
+    <h2 style="font-size:1.2rem;margin-bottom:.5rem;">Clé API Anthropic</h2>
+    <p style="color:var(--slate-lt);font-size:.85rem;margin-bottom:1.2rem;">Nécessaire pour générer des questions. Stockée uniquement dans ton navigateur.</p>
+    <div class="form-group">
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-...">
+    </div>
+    <button class="btn btn-navy" style="width:100%;" onclick="saveApiKey()">Enregistrer</button>
+  </div>
+</div>
+
+<!-- ══ PAGE QUESTGEN : CONFIGURATION ══ -->
+<div id="page-config" class="page">
+  <div class="container" style="max-width:640px;">
+    <div class="sec-eyebrow">Générateur IA — Étape 1 / 2</div>
+    <h1 class="sec-title">Nouvel examen</h1>
+    <p class="sec-sub">Configure les paramètres, ajoute un document de référence si tu veux.</p>
+
+    <div class="panel">
+      <div class="form-group">
+        <label>Matière</label>
+        <input type="text" id="cfg-subject" placeholder="ex : Biologie, Physique, Mathématiques...">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Niveau</label>
+          <select id="cfg-level"></select>
+        </div>
+        <div class="form-group">
+          <label>Difficulté</label>
+          <select id="cfg-difficulty">
+            <option value="facile">Facile</option>
+            <option value="moyen" selected>Moyen</option>
+            <option value="difficile">Difficile</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Type de question</label>
+        <div class="chip-grid" id="cfg-type-chips">
+          <div class="chip active" data-type="mcq" onclick="selectType('mcq')">QCM</div>
+          <div class="chip" data-type="structural" onclick="selectType('structural')">Structural</div>
+          <div class="chip" data-type="life" onclick="selectType('life')">Life Questions</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre de questions (max 200)</label>
+          <input type="number" id="cfg-count" value="10" min="1" max="200">
+        </div>
+        <div class="form-group">
+          <label>Temps / question (min)</label>
+          <input type="number" id="cfg-time" value="2" min="1" max="60">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Notions à cibler (optionnel)</label>
+        <input type="text" id="cfg-topics" placeholder="ex : fractions, photosynthèse...">
+      </div>
+
+      <div class="form-group">
+        <label>Document de référence (optionnel — livre, épreuve type)</label>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('refFileInput').click()">
+          <div style="font-size:1.8rem;margin-bottom:.6rem;">📄</div>
+          <p style="font-weight:600;margin-bottom:.3rem;" id="uploadZoneText">Clique pour ajouter un fichier (.txt, .md)</p>
+          <p style="color:var(--slate-lt);font-size:.82rem;">Sera envoyé et réutilisé pour enrichir l'IA</p>
+          <input type="file" id="refFileInput" style="display:none;" accept=".txt,.md" onchange="handleRefFile(event)">
+        </div>
+      </div>
+
+      <div id="config-alert" class="alert alert-error alert-hidden"></div>
+
+      <button class="btn btn-navy" style="width:100%;" id="generateBtn" onclick="generateExam()">✦ Générer l'examen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE QUESTGEN : EXAMEN (passage) ══ -->
+<div id="page-exam" class="page">
+  <div class="container" style="max-width:680px;">
+    <div class="sec-eyebrow" id="exam-meta">—</div>
+    <h1 class="sec-title" id="exam-title">Examen</h1>
+    <div id="exam-questions"></div>
+    <div id="exam-alert" class="alert alert-error alert-hidden"></div>
+    <button class="btn btn-navy" style="width:100%;" id="submitExamBtn" onclick="submitExam()">Soumettre pour correction</button>
+  </div>
+</div>
+
+<!-- ══ PAGE QUESTGEN : CORRECTION ══ -->
+<div id="page-correction" class="page">
+  <div class="container" style="max-width:680px;">
+    <div class="sec-eyebrow">Résultat</div>
+    <h1 class="sec-title">Correction</h1>
+    <div class="panel" style="margin-bottom:1.5rem;background:var(--green-bg);border-color:var(--navy-dk);">
+      <p style="font-size:1.3rem;font-weight:800;color:var(--navy);" id="correction-avg">— / 20</p>
+    </div>
+    <div id="correction-list"></div>
+    <button class="btn btn-navy" style="width:100%;" onclick="goToHome()">Retour à l'accueil</button>
+  </div>
+</div>
+
+<!-- ══ PAGE QUESTGEN : ROUTINES ══ -->
+<div id="page-schedules" class="page">
+  <div class="container" style="max-width:680px;">
+    <div class="sec-eyebrow">Automatisation</div>
+    <h1 class="sec-title">Mes routines</h1>
+    <p class="sec-sub">Quiz réguliers, générés automatiquement à échéance.</p>
+
+    <div class="panel" style="margin-bottom:1.5rem;">
+      <h3 style="font-size:1rem;margin-bottom:1rem;">Nouvelle routine</h3>
+      <div class="form-group">
+        <label>Matière</label>
+        <input type="text" id="sched-subject" placeholder="ex : Mathématiques">
+      </div>
+      <div class="form-group">
+        <label>Fréquence</label>
+        <div class="chip-grid" id="sched-freq-chips">
+          <div class="chip active" data-freq="quotidien" onclick="selectFreq('quotidien')">Quotidien</div>
+          <div class="chip" data-freq="hebdomadaire" onclick="selectFreq('hebdomadaire')">Hebdomadaire</div>
+          <div class="chip" data-freq="mensuel" onclick="selectFreq('mensuel')">Mensuel</div>
+          <div class="chip" data-freq="annuel" onclick="selectFreq('annuel')">Annuel</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre de questions</label>
+          <input type="number" id="sched-count" value="10" min="1" max="200">
+        </div>
+        <div class="form-group">
+          <label>Mode chronomètre</label>
+          <select id="sched-timer-mode">
+            <option value="perQuestion">Par question</option>
+            <option value="total">Temps total</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Temps/question (min)</label>
+          <input type="number" id="sched-time-per-q" value="2" min="1">
+        </div>
+        <div class="form-group">
+          <label>Temps total (min)</label>
+          <input type="number" id="sched-time-total" value="20" min="1">
+        </div>
+      </div>
+      <div id="sched-alert" class="alert alert-error alert-hidden"></div>
+      <button class="btn btn-navy" style="width:100%;" onclick="createSchedule()">Créer la routine</button>
+    </div>
+
+    <div id="schedules-list"></div>
+  </div>
+</div>
+
+<!-- ══ PAGE QUESTGEN : PROGRESSION ══ -->
+<div id="page-progress" class="page">
+  <div class="container" style="max-width:680px;">
+    <div class="sec-eyebrow">Statistiques</div>
+    <h1 class="sec-title">Mon évolution</h1>
+    <div id="progress-content"></div>
   </div>
 </div>
 
@@ -1232,12 +1435,438 @@ function _esc(str){
 }
 
 // ═══════════════════════════════════════════════════════════════
+//  QUESTGEN — Générateur de questions IA
+//  Réutilise le client `sb` et `currentUser` déjà définis plus haut.
+// ═══════════════════════════════════════════════════════════════
+const CLASSES = ['Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','Form 1','Form 2','Form 3','Form 4','Form 5','Lower Sixth','Upper Sixth','Licence 1','Licence 2','Licence 3','Master 1','Master 2'];
+const TYPE_LABELS = { mcq:'QCM', structural:'Structural', life:'Life Questions' };
+const FREQ_LABELS = { quotidien:'Quotidien', hebdomadaire:'Hebdomadaire', mensuel:'Mensuel', annuel:'Annuel' };
+
+function fillLevelSelect(){
+  const sel = document.getElementById('cfg-level');
+  if(!sel) return;
+  sel.innerHTML = CLASSES.map(c=>`<option value="${c}">${c}</option>`).join('');
+  sel.value = 'Form 4';
+}
+
+// Assure l'existence de la ligne de profil QuestGen (table séparée de "profiles" ExamNest si elle existe)
+async function ensureQgProfileRow(){
+  if(!currentUser) return;
+  const {data} = await sb.from('qg_profiles').select('id').eq('id', currentUser.id).single();
+  if(!data){
+    await sb.from('qg_profiles').insert({
+      id: currentUser.id,
+      name: currentUser.user_metadata?.full_name || currentUser.email,
+      email: currentUser.email,
+      history: [],
+      schedules: []
+    });
+  }
+}
+
+// ── Clé API Anthropic (localStorage) ──
+function getApiKey(){ return localStorage.getItem('questgen:apiKey') || ''; }
+function openApiKeyModal(){
+  document.getElementById('apiKeyInput').value = getApiKey();
+  document.getElementById('apiKeyModal').classList.add('active');
+}
+function closeApiKeyModal(){ document.getElementById('apiKeyModal').classList.remove('active'); }
+function saveApiKey(){
+  const v = document.getElementById('apiKeyInput').value.trim();
+  localStorage.setItem('questgen:apiKey', v);
+  closeApiKeyModal();
+}
+
+// ── Navigation QuestGen (réutilise showPage/updateNav existants d'ExamNest) ──
+function goToConfig(){ fillLevelSelect(); showPage('page-config'); updateNav('navConfig'); }
+function goToSchedules(){ showPage('page-schedules'); updateNav('navSchedules'); renderSchedules(); }
+function goToProgress(){ showPage('page-progress'); updateNav('navProgress'); renderProgress(); }
+
+// ── Upload de document de référence (réutilisable) ──
+let refFileText = '';
+let refFileName = '';
+
+async function handleRefFile(event){
+  const file = event.target.files?.[0];
+  if(!file) return;
+  refFileName = file.name;
+  refFileText = await file.text();
+
+  const zone = document.getElementById('uploadZone');
+  zone.classList.add('has-file');
+  document.getElementById('uploadZoneText').textContent = `${file.name} chargé — en cours d'envoi...`;
+
+  if(currentUser){
+    try{
+      const path = `${currentUser.id}/${Date.now()}_${file.name}`;
+      const {error: upErr} = await sb.storage.from('references').upload(path, file);
+      if(upErr) throw upErr;
+      await sb.from('qg_references').insert({
+        user_id: currentUser.id,
+        file_name: file.name,
+        file_path: path,
+        content_preview: refFileText.slice(0, 500)
+      });
+      document.getElementById('uploadZoneText').textContent = `${file.name} — enregistré et réutilisable`;
+    }catch(e){
+      document.getElementById('uploadZoneText').textContent = `${file.name} chargé (échec de sauvegarde : ${e.message})`;
+    }
+  }
+}
+
+// ── Génération IA ──
+let selectedType = 'mcq';
+function selectType(t){
+  selectedType = t;
+  document.querySelectorAll('#cfg-type-chips .chip').forEach(c=>c.classList.toggle('active', c.dataset.type===t));
+}
+
+async function askClaude(prompt){
+  const apiKey = getApiKey();
+  if(!apiKey) throw new Error('Aucune clé API renseignée.');
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-6',
+      max_tokens: 4000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  if(!response.ok){ const t = await response.text(); throw new Error(t.slice(0,200)); }
+  const data = await response.json();
+  const text = (data.content || []).find(b=>b.type==='text')?.text || '';
+  return text.replace(/```json|```/g,'').trim();
+}
+
+function buildGenPrompt({subject, level, type, count, timePerQ, difficulty, refText, topics, weakTopics}){
+  const typeLabel = TYPE_LABELS[type] || type;
+  return `Tu es un générateur d'examens spécialisé, calibré sur le système éducatif camerounais.
+
+PARAMÈTRES :
+- Matière : ${subject}
+- Niveau : ${level}
+- Type : ${typeLabel}
+- Difficulté : ${difficulty}
+- Nombre de questions : ${count}
+- Temps par question : ${timePerQ} min
+${topics ? `- Notions à couvrir en priorité : ${topics}` : ''}
+${weakTopics && weakTopics.length ? `- RENFORCEMENT PRIORITAIRE : concentre au moins 60% des questions sur : ${weakTopics.join(', ')}` : ''}
+
+${refText ? `RÉFÉRENCE (inspire-toi du style, du vocabulaire et du niveau de difficulté) :\n"""\n${refText.slice(0,12000)}\n"""\n` : ''}
+
+Génère exactement ${count} questions, chacune taguée avec une "notion" précise pour permettre un suivi par thème.
+
+Réponds UNIQUEMENT en JSON valide, sans texte avant/après :
+{"questions":[{"numero":1,"notion":"...","enonce":"...","options":["A...","B...","C...","D..."],"reponse":"B","bareme":"...","elements_reponse":"..."}]}
+Pour QCM : remplis options + reponse, laisse bareme/elements_reponse vides.
+Pour Structural/Life : remplis bareme + elements_reponse, laisse options/reponse vides.`;
+}
+
+function buildCorrectionPrompt(question, studentAnswer){
+  return `Tu es un correcteur pédagogique. Corrige avec bienveillance et précision.
+
+QUESTION : ${question.enonce}
+NOTION : ${question.notion}
+${question.bareme ? `BARÈME : ${question.bareme}` : ''}
+${question.elements_reponse ? `ÉLÉMENTS ATTENDUS : ${question.elements_reponse}` : ''}
+
+RÉPONSE DE L'ÉLÈVE : ${studentAnswer}
+
+Réponds UNIQUEMENT en JSON :
+{"note_sur_20":0,"correct":true,"feedback":"explication claire et constructive"}`;
+}
+
+function computeWeakTopics(history, subject){
+  const agg = {};
+  (history||[]).filter(h=>!subject || h.subject===subject).forEach(a=>{
+    Object.entries(a.byTopic||{}).forEach(([topic,notes])=>{
+      if(!agg[topic]) agg[topic]=[];
+      agg[topic].push(...notes);
+    });
+  });
+  return Object.entries(agg)
+    .map(([t,notes])=>({t, avg: notes.reduce((a,b)=>a+b,0)/notes.length}))
+    .filter(x=>x.avg<12).sort((a,b)=>a.avg-b.avg).map(x=>x.t);
+}
+
+let currentExam = null;
+let currentAnswers = {};
+
+async function generateExam(){
+  const subject = document.getElementById('cfg-subject').value.trim();
+  const level = document.getElementById('cfg-level').value;
+  const difficulty = document.getElementById('cfg-difficulty').value;
+  const count = Math.max(1, Math.min(200, parseInt(document.getElementById('cfg-count').value)||1));
+  const timePerQ = Math.max(1, parseInt(document.getElementById('cfg-time').value)||1);
+  const topics = document.getElementById('cfg-topics').value.trim();
+
+  const alertEl = document.getElementById('config-alert');
+  alertEl.classList.add('alert-hidden');
+
+  if(!getApiKey()){ openApiKeyModal(); return; }
+  if(!subject){ alertEl.textContent='Indique une matière.'; alertEl.classList.remove('alert-hidden'); return; }
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="loading"></span> Génération en cours…';
+
+  try{
+    await ensureQgProfileRow();
+    const {data: profileRow} = await sb.from('qg_profiles').select('history').eq('id', currentUser.id).single();
+    const history = profileRow?.history || [];
+    const weakTopics = computeWeakTopics(history, subject);
+
+    const prompt = buildGenPrompt({subject, level, type: selectedType, count, timePerQ, difficulty, refText: refFileText, topics, weakTopics});
+    const raw = await askClaude(prompt);
+    const data = JSON.parse(raw);
+
+    currentExam = { subject, level, type: selectedType, difficulty, timePerQ, questions: data.questions || [] };
+    currentAnswers = {};
+    renderExam();
+    showPage('page-exam');
+  }catch(e){
+    alertEl.textContent = 'Échec de la génération : ' + e.message;
+    alertEl.classList.remove('alert-hidden');
+  }finally{
+    btn.disabled = false; btn.innerHTML = "✦ Générer l'examen";
+  }
+}
+
+function renderExam(){
+  document.getElementById('exam-title').textContent = `${currentExam.subject} — ${currentExam.level}`;
+  document.getElementById('exam-meta').textContent = `${currentExam.questions.length} questions · ${currentExam.timePerQ} min/question`;
+  const container = document.getElementById('exam-questions');
+  container.innerHTML = currentExam.questions.map(q=>`
+    <div class="q-card">
+      <div class="q-header"><span class="q-num">Q${q.numero}</span><span class="q-topic">${_esc(q.notion||'')}</span></div>
+      <p class="q-text">${_esc(q.enonce)}</p>
+      ${q.options && q.options.length ? q.options.map(opt=>`
+        <label class="q-option" data-q="${q.numero}" data-val="${_esc(opt[0])}" onclick="selectAnswer(${q.numero},'${_esc(opt[0])}')">
+          <input type="radio" name="q${q.numero}" style="margin-right:4px;">
+          ${_esc(opt)}
+        </label>
+      `).join('') : `<textarea rows="4" placeholder="Ta réponse…" onchange="currentAnswers[${q.numero}]=this.value" style="width:100%;padding:.7rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--slate);font-family:inherit;"></textarea>`}
+    </div>
+  `).join('');
+}
+function selectAnswer(qNum, val){
+  currentAnswers[qNum] = val;
+  document.querySelectorAll(`.q-option[data-q="${qNum}"]`).forEach(el=>{
+    el.classList.toggle('selected', el.dataset.val===val);
+  });
+}
+
+async function submitExam(){
+  const alertEl = document.getElementById('exam-alert');
+  alertEl.classList.add('alert-hidden');
+  const btn = document.getElementById('submitExamBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="loading"></span> Correction en cours…';
+
+  try{
+    const results = [];
+    for(const q of currentExam.questions){
+      const ans = currentAnswers[q.numero] || '';
+      if(currentExam.type === 'mcq'){
+        const correct = ans === q.reponse;
+        results.push({numero:q.numero, notion:q.notion, correct, note_sur_20: correct?20:0, feedback: correct?'Bonne réponse.':`Réponse correcte : ${q.reponse}.`});
+      } else {
+        const raw = await askClaude(buildCorrectionPrompt(q, ans));
+        const c = JSON.parse(raw);
+        results.push({numero:q.numero, notion:q.notion, ...c});
+      }
+    }
+
+    const avg = results.reduce((a,r)=>a+(r.note_sur_20||0),0) / results.length;
+    const byTopic = {};
+    results.forEach(r=>{ if(!byTopic[r.notion]) byTopic[r.notion]=[]; byTopic[r.notion].push(r.note_sur_20||0); });
+    const attempt = { date: new Date().toISOString(), subject: currentExam.subject, level: currentExam.level, average: avg, byTopic };
+
+    const {data: profileRow} = await sb.from('qg_profiles').select('history').eq('id', currentUser.id).single();
+    const newHistory = [...(profileRow?.history || []), attempt];
+    await sb.from('qg_profiles').update({history: newHistory}).eq('id', currentUser.id);
+
+    renderCorrection(results, avg);
+    showPage('page-correction');
+  }catch(e){
+    alertEl.textContent = 'Échec de la correction : ' + e.message;
+    alertEl.classList.remove('alert-hidden');
+  }finally{
+    btn.disabled = false; btn.textContent = 'Soumettre pour correction';
+  }
+}
+
+function renderCorrection(results, avg){
+  document.getElementById('correction-avg').textContent = `${avg.toFixed(1)} / 20`;
+  document.getElementById('correction-list').innerHTML = results.map(c=>`
+    <div class="q-card">
+      <div class="q-header">
+        <span class="q-num">Q${c.numero} — ${_esc(c.notion||'')}</span>
+        <span style="font-size:.8rem;color:${c.correct?'var(--navy)':'var(--red)'};">${c.note_sur_20}/20</span>
+      </div>
+      <p class="q-text">${_esc(c.feedback)}</p>
+    </div>
+  `).join('');
+}
+
+// ── Routines ──
+let selectedFreq = 'quotidien';
+function selectFreq(f){
+  selectedFreq = f;
+  document.querySelectorAll('#sched-freq-chips .chip').forEach(c=>c.classList.toggle('active', c.dataset.freq===f));
+}
+
+async function createSchedule(){
+  const subject = document.getElementById('sched-subject').value.trim();
+  const alertEl = document.getElementById('sched-alert');
+  alertEl.classList.add('alert-hidden');
+  if(!subject){ alertEl.textContent='Indique une matière.'; alertEl.classList.remove('alert-hidden'); return; }
+
+  const sched = {
+    id: crypto.randomUUID(),
+    subject,
+    frequency: selectedFreq,
+    count: Math.max(1, parseInt(document.getElementById('sched-count').value)||10),
+    timerMode: document.getElementById('sched-timer-mode').value,
+    timePerQ: Math.max(1, parseInt(document.getElementById('sched-time-per-q').value)||2),
+    timeTotal: Math.max(1, parseInt(document.getElementById('sched-time-total').value)||20),
+    nextDue: new Date().toISOString(),
+    readyExam: null
+  };
+
+  await ensureQgProfileRow();
+  const {data: profileRow} = await sb.from('qg_profiles').select('schedules').eq('id', currentUser.id).single();
+  const schedules = [...(profileRow?.schedules || []), sched];
+  await sb.from('qg_profiles').update({schedules}).eq('id', currentUser.id);
+
+  document.getElementById('sched-subject').value = '';
+  renderSchedules();
+}
+
+async function renderSchedules(){
+  if(!currentUser) return;
+  const {data: profileRow} = await sb.from('qg_profiles').select('schedules').eq('id', currentUser.id).single();
+  const schedules = profileRow?.schedules || [];
+  const el = document.getElementById('schedules-list');
+  if(!schedules.length){
+    el.innerHTML = '<p style="color:var(--slate-lt);font-size:.9rem;">Aucune routine créée pour le moment.</p>';
+    return;
+  }
+  el.innerHTML = schedules.map(s=>`
+    <div class="q-card">
+      <div class="q-header">
+        <span style="font-weight:700;">${_esc(s.subject)}</span>
+        <span class="q-topic">${FREQ_LABELS[s.frequency]}</span>
+      </div>
+      <p style="color:var(--slate-lt);font-size:.85rem;margin-bottom:.8rem;">
+        ${s.count} questions · ${s.timerMode==='perQuestion' ? s.timePerQ+' min/question' : s.timeTotal+' min au total'}
+      </p>
+      ${s.readyExam
+        ? `<button class="btn btn-navy" style="width:100%;" onclick='launchScheduledExam("${s.id}")'>Quiz prêt — Lancer</button>`
+        : `<button class="btn btn-outline" style="width:100%;" onclick='generateForSchedule("${s.id}")'>Générer maintenant</button>`
+      }
+      <button style="background:none;border:none;color:var(--slate-lt);font-size:.78rem;cursor:pointer;margin-top:.6rem;" onclick='removeSchedule("${s.id}")'>Supprimer</button>
+    </div>
+  `).join('');
+}
+
+async function generateForSchedule(schedId){
+  if(!getApiKey()){ openApiKeyModal(); return; }
+  const {data: profileRow} = await sb.from('qg_profiles').select('schedules,history').eq('id', currentUser.id).single();
+  const schedules = profileRow?.schedules || [];
+  const sched = schedules.find(s=>s.id===schedId);
+  if(!sched) return;
+
+  try{
+    const weakTopics = computeWeakTopics(profileRow?.history, sched.subject);
+    const timePerQ = sched.timerMode==='perQuestion' ? sched.timePerQ : Math.max(1, Math.round(sched.timeTotal/sched.count));
+    const prompt = buildGenPrompt({subject: sched.subject, level:'Form 4', type:'mcq', count: sched.count, timePerQ, difficulty:'moyen', refText:'', topics:'', weakTopics});
+    const raw = await askClaude(prompt);
+    const data = JSON.parse(raw);
+    const readyExam = { subject: sched.subject, level:'Form 4', type:'mcq', timePerQ, questions: data.questions || [] };
+
+    const updated = schedules.map(s=>s.id===schedId ? {...s, readyExam} : s);
+    await sb.from('qg_profiles').update({schedules: updated}).eq('id', currentUser.id);
+    renderSchedules();
+  }catch(e){
+    alert('Échec : ' + e.message);
+  }
+}
+
+async function launchScheduledExam(schedId){
+  const {data: profileRow} = await sb.from('qg_profiles').select('schedules').eq('id', currentUser.id).single();
+  const sched = (profileRow?.schedules||[]).find(s=>s.id===schedId);
+  if(!sched || !sched.readyExam) return;
+  currentExam = sched.readyExam;
+  currentAnswers = {};
+  currentExam._scheduleId = schedId;
+  renderExam();
+  showPage('page-exam');
+}
+
+async function removeSchedule(schedId){
+  const {data: profileRow} = await sb.from('qg_profiles').select('schedules').eq('id', currentUser.id).single();
+  const schedules = (profileRow?.schedules||[]).filter(s=>s.id!==schedId);
+  await sb.from('qg_profiles').update({schedules}).eq('id', currentUser.id);
+  renderSchedules();
+}
+
+// ── Progression ──
+async function renderProgress(){
+  if(!currentUser) return;
+  const {data: profileRow} = await sb.from('qg_profiles').select('history').eq('id', currentUser.id).single();
+  const history = profileRow?.history || [];
+  const el = document.getElementById('progress-content');
+
+  if(!history.length){
+    el.innerHTML = '<p style="color:var(--slate-lt);font-size:.9rem;">Aucun examen passé pour le moment.</p>';
+    return;
+  }
+
+  const topicAgg = {};
+  history.forEach(a=>{ Object.entries(a.byTopic||{}).forEach(([t,notes])=>{ if(!topicAgg[t]) topicAgg[t]=[]; topicAgg[t].push(...notes); }); });
+  const topicStats = Object.entries(topicAgg).map(([t,notes])=>({t, avg: notes.reduce((a,b)=>a+b,0)/notes.length})).sort((a,b)=>a.avg-b.avg);
+  const weak = topicStats.filter(x=>x.avg<12);
+  const strong = topicStats.filter(x=>x.avg>=12).reverse();
+  const bySubject = {};
+  history.forEach(h=>{ if(!bySubject[h.subject]) bySubject[h.subject]=[]; bySubject[h.subject].push(h.average); });
+
+  const overallAvg = (history.reduce((a,h)=>a+h.average,0)/history.length).toFixed(1);
+
+  el.innerHTML = `
+    <div class="panel" style="background:var(--green-bg);border-color:var(--navy-dk);margin-bottom:1.2rem;">
+      <p style="font-size:1.3rem;font-weight:800;color:var(--navy);">Moyenne générale : ${overallAvg}/20</p>
+      <p style="color:var(--slate-lt);font-size:.85rem;">${history.length} examen(s) passé(s)</p>
+    </div>
+    <div class="panel" style="margin-bottom:1.2rem;">
+      <h3 style="font-size:.95rem;color:var(--gold);margin-bottom:.8rem;">Par matière</h3>
+      ${Object.entries(bySubject).map(([s,notes])=>`<p style="color:var(--slate-lt);font-size:.88rem;line-height:1.8;">• ${_esc(s)} — ${(notes.reduce((a,b)=>a+b,0)/notes.length).toFixed(1)}/20</p>`).join('')}
+    </div>
+    ${weak.length ? `
+    <div class="panel" style="margin-bottom:1.2rem;">
+      <h3 style="font-size:.95rem;color:var(--gold);margin-bottom:.8rem;">Notions à retravailler</h3>
+      ${weak.map(w=>`<p style="color:var(--slate-lt);font-size:.88rem;line-height:1.8;">• ${_esc(w.t)} — ${w.avg.toFixed(1)}/20</p>`).join('')}
+    </div>` : ''}
+    ${strong.length ? `
+    <div class="panel">
+      <h3 style="font-size:.95rem;color:var(--navy);margin-bottom:.8rem;">Points forts</h3>
+      ${strong.map(w=>`<p style="color:var(--slate-lt);font-size:.88rem;line-height:1.8;">• ${_esc(w.t)} — ${w.avg.toFixed(1)}/20</p>`).join('')}
+    </div>` : ''}
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════════════════════
 window.addEventListener('load', async ()=>{
   const {data:{session}} = await sb.auth.getSession();
   currentUser = session?.user || null;
   updateAuthUI();
+  fillLevelSelect();
   goToHome();
 });
 </script>
