@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Shield/Badge -->
+    <path
+        android:fillColor="#E7EDE9"
+        android:pathData="M54,26 L76,35 L76,55 C76,68.5 66.5,80.8 54,84 C41.5,80.8 32,68.5 32,55 L32,35 Z" />
+    <!-- Inner Dark Shield -->
+    <path
+        android:fillColor="#0F2A1D"
+        android:pathData="M54,30 L72,37.5 L72,55 C72,66.2 64.2,76.5 54,79.2 C43.8,76.5 36,66.2 36,55 L36,37.5 Z" />
+    <!-- Graduation Cap / Exam Book Icon -->
+    <path
+        android:fillColor="#1FAA5F"
+        android:pathData="M54,42 L66,48 L54,54 L42,48 Z" />
+    <path
+        android:fillColor="#26C46E"
+        android:pathData="M46,50.5 L46,57.5 C46,60.5 49.5,63 54,63 C58.5,63 62,60.5 62,57.5 L62,50.5 L54,54.5 Z" />
+    <path
+        android:fillColor="#E8A03A"
+        android:pathData="M66,48 L68,49 L68,58 L66,58 Z" />
+</vector>

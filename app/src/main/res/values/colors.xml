@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_emerald">#1FAA5F</color>
+    <color name="primary_dark">#0F2A1D</color>
+    <color name="background_dark">#0A0C0B</color>
+    <color name="surface_dark">#111512</color>
+</resources>
